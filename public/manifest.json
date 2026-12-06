@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Highlighter",
-  "version": "0.1.0",
-  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtf5H1ngn8IYAwPMkiSgbnVbt/KrW/G9zL4rByHZDMHHZyeYJU6pXH5fVpfQ1DfzXcKJ/reOV7I6susEU/yp+IRU2uMi7DOYZnrM9GMpkNA5XiscL3TJVbhYPixybhS2PVjyNuCkKUi7oO5u5V4SumK3QOQVFHp0wrDvSXDxG6qnHTNyQL6Aj02j0fu+U53kcAuxSDKcqdGV9TcqkpmvqQtbJ7YVqR4Pzlwj4Ke7Bq+g2sOP+xioky7d94fsUAL7JjOny/PQuxh+oHB3y7LtuYRM5vE2RSGozUH00256HpkRuyYD6IOTRTMsVrgn062Qmd/0vpTE6IDCp1Gw5l8wNxQIDAQAB",
+  "version": "0.1.1",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEApQY6EoQ5bglsXG61zVgmMQ+8m0YZMffWNGbCWUZRTos7usGDbWD2IQp1EAjKrw9+pDAoYC7RDq1Z9O7PBPC6qRycVVmQrmcGQhEwhdJ+NgaHeyqWiqNatqrX4Cm/bUHslJX2fDXjHYO9NtHRWTaq6/sce1UyQk/oZL2E0g6H6STowKUA8MCwAZJ+yQwwBxWE9Sgi7n0J3qt3X0+ggn1JL8y1NyeNX37bzyXvIW0Bk8uOjOvfQklfdsgQZ2U/BfCvyf46n/5wY92GgsUkLsbND6RpCcRGV1OSMbiVvjKj0/Cer9GFMFICNMkgET1LVFGkwUS+U9QhCpstbJSBr8p1tQIDAQAB",
   "description": "Highlight text on webpages and PDFs. Local-first, with optional Google Drive sync.",
   "minimum_chrome_version": "120",
   "icons": {
@@ -15,11 +15,20 @@
     "default_popup": "popup/index.html",
     "default_title": "Highlighter"
   },
-  "background": { "service_worker": "background.js", "type": "module" },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
   "content_scripts": [
     {
-      "matches": ["http://*/*", "https://*/*", "file:///*"],
-      "js": ["content.js"],
+      "matches": [
+        "http://*/*",
+        "https://*/*",
+        "file:///*"
+      ],
+      "js": [
+        "content.js"
+      ],
       "run_at": "document_idle"
     }
   ],
@@ -31,18 +40,33 @@
     "contextMenus",
     "tabs"
   ],
-  "host_permissions": ["<all_urls>"],
+  "host_permissions": [
+    "<all_urls>"
+  ],
   "oauth2": {
-    "client_id": "822884010982-dup47e3d468lidr9j2mg2f8gcb4c8rtp.apps.googleusercontent.com",
-    "scopes": ["openid", "email", "profile"]
+    "client_id": "822884010982-gb35asp45l9hcqkvmf5utkjlgnk3tjml.apps.googleusercontent.com",
+    "scopes": [
+      "openid",
+      "email",
+      "profile"
+    ]
   },
   "commands": {
     "highlight-selection": {
-      "suggested_key": { "default": "Alt+Shift+H" },
+      "suggested_key": {
+        "default": "Alt+Shift+H"
+      },
       "description": "Highlight the selected text"
     }
   },
   "web_accessible_resources": [
-    { "resources": ["pdf/index.html"], "matches": ["<all_urls>"] }
+    {
+      "resources": [
+        "pdf/index.html"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
   ]
 }
