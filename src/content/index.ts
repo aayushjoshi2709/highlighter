@@ -259,12 +259,36 @@ function main() {
     return { anchor: describeRange(buildTextIndex(document.body), range), range };
   }
 
+  /** True when the two ranges share text. Ranges that only touch at one boundary do not count. */
+  function rangesOverlap(a: Range, b: Range): boolean {
+    const startsInside = (outer: Range, inner: Range) => {
+      const { startContainer: node, startOffset: offset } = inner;
+      const atEnd = node === outer.endContainer && offset === outer.endOffset;
+      return !atEnd && outer.comparePoint(node, offset) === 0;
+    };
+    return startsInside(a, b) || startsInside(b, a);
+  }
+
   async function createFromSelection(color: HighlightColor, withNote: boolean) {
     const described = await anchorForSelection();
     const anchor = described?.anchor;
     if (!described || !anchor) return;
+    // Same colour over an existing highlight: the new selection replaces it, so no duplicate records.
+    const replaced = [...highlights.values()]
+      .filter((h) => h.color === color && !h.deletedAt)
+      .filter((h) => {
+        const range = resolved.get(h.id);
+        return range !== undefined && rangesOverlap(described.range, range);
+      })
+      .map((h) => h.id);
     const created = await guard(() => sendBg<Highlight>({ type: "highlight:create", document: describeDocument(), anchor, color }));
     if (!created) return;
+    for (const id of replaced) {
+      highlights.delete(id);
+      orphanIds.delete(id);
+      resolved.delete(id);
+      void guard(() => sendBg({ type: "highlight:delete", id }));
+    }
     highlights.set(created.id, created);
     window.getSelection()?.removeAllRanges();
     // The selected range is exactly where the highlight goes: paint it now, no re-indexing.

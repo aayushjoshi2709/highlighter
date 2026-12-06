@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Highlighter",
-  "version": "0.1.1",
+  "version": "0.1.3",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEApQY6EoQ5bglsXG61zVgmMQ+8m0YZMffWNGbCWUZRTos7usGDbWD2IQp1EAjKrw9+pDAoYC7RDq1Z9O7PBPC6qRycVVmQrmcGQhEwhdJ+NgaHeyqWiqNatqrX4Cm/bUHslJX2fDXjHYO9NtHRWTaq6/sce1UyQk/oZL2E0g6H6STowKUA8MCwAZJ+yQwwBxWE9Sgi7n0J3qt3X0+ggn1JL8y1NyeNX37bzyXvIW0Bk8uOjOvfQklfdsgQZ2U/BfCvyf46n/5wY92GgsUkLsbND6RpCcRGV1OSMbiVvjKj0/Cer9GFMFICNMkgET1LVFGkwUS+U9QhCpstbJSBr8p1tQIDAQAB",
   "description": "Highlight text on webpages and PDFs. Local-first, with optional Google Drive sync.",
   "minimum_chrome_version": "120",

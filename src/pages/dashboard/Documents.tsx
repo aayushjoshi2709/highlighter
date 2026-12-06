@@ -1,5 +1,4 @@
 import { useMemo } from "react";
-import { openDocument } from "../../shared/open";
 import { deleteDocument } from "../../shared/repo";
 import { domainOf, formatDate } from "../../shared/util";
 import type { Data } from "./App";
@@ -15,8 +14,8 @@ export function Documents({ data }: { data: Data }) {
   const docs = useMemo(() => [...data.documents].sort((a, b) => b.updatedAt - a.updatedAt), [data.documents]);
 
   return (
-    <div className="mx-auto max-w-5xl px-6 py-6">
-      <h1 className="mb-4 text-xl font-semibold">Documents</h1>
+    <div className="mx-auto max-w-5xl px-4 py-5 sm:px-6 sm:py-6">
+      <h1 className="mb-4 text-lg font-semibold sm:text-xl">Documents</h1>
       {docs.length === 0 ? (
         <p className="rounded-lg border border-dashed border-slate-300 p-8 text-center text-sm text-slate-500">
           Pages and PDFs appear here once you highlight something in them.
@@ -26,18 +25,22 @@ export function Documents({ data }: { data: Data }) {
           <table className="w-full text-left text-sm">
             <thead className="border-b border-slate-200 text-xs uppercase tracking-wide text-slate-500">
               <tr>
-                <th className="px-4 py-2 font-medium">Document</th>
-                <th className="px-4 py-2 font-medium">Type</th>
-                <th className="px-4 py-2 text-right font-medium">Highlights</th>
-                <th className="px-4 py-2 font-medium">Last opened</th>
-                <th className="px-4 py-2 font-medium">Last modified</th>
-                <th className="px-4 py-2" />
+                <th className="px-3 py-2 font-medium sm:px-4">Document</th>
+                <th className="hidden px-4 py-2 font-medium sm:table-cell">Type</th>
+                <th className="whitespace-nowrap px-3 py-2 text-right font-medium sm:px-4">Highlights</th>
+                <th className="hidden px-4 py-2 font-medium lg:table-cell">Last opened</th>
+                <th className="hidden px-4 py-2 font-medium md:table-cell">Last modified</th>
+                <th className="px-3 py-2 sm:px-4"><span className="sr-only">Actions</span></th>
               </tr>
             </thead>
             <tbody>
               {docs.map((d) => (
-                <tr key={d.id} className="border-b border-slate-100 last:border-0">
-                  <td className="max-w-sm px-4 py-2">
+                <tr
+                  key={d.id}
+                  onClick={() => go("document", { documentId: d.id })}
+                  className="cursor-pointer border-b border-slate-100 last:border-0 hover:bg-slate-50"
+                >
+                  <td className="w-full max-w-0 px-3 py-2 sm:max-w-xs sm:px-4">
                     <div className="flex items-center gap-2">
                       {d.favicon && <img src={d.favicon} alt="" className="h-4 w-4 shrink-0" onError={(e) => (e.currentTarget.style.display = "none")} />}
                       <div className="min-w-0">
@@ -48,16 +51,15 @@ export function Documents({ data }: { data: Data }) {
                       </div>
                     </div>
                   </td>
-                  <td className="px-4 py-2">{d.type === "pdf" ? "PDF" : "Webpage"}</td>
-                  <td className="px-4 py-2 text-right tabular-nums">{counts.get(d.id) ?? 0}</td>
-                  <td className="whitespace-nowrap px-4 py-2 text-slate-500">{formatDate(d.lastOpenedAt)}</td>
-                  <td className="whitespace-nowrap px-4 py-2 text-slate-500">{formatDate(d.updatedAt)}</td>
-                  <td className="whitespace-nowrap px-4 py-2 text-right">
-                    <button className="btn-ghost" onClick={() => go("all", { documentId: d.id })}>Highlights</button>
-                    <button className="btn-ghost" onClick={() => openDocument(d)}>Open</button>
+                  <td className="hidden px-4 py-2 sm:table-cell">{d.type === "pdf" ? "PDF" : "Webpage"}</td>
+                  <td className="px-3 py-2 text-right tabular-nums sm:px-4">{counts.get(d.id) ?? 0}</td>
+                  <td className="hidden whitespace-nowrap px-4 py-2 text-slate-500 lg:table-cell">{formatDate(d.lastOpenedAt)}</td>
+                  <td className="hidden whitespace-nowrap px-4 py-2 text-slate-500 md:table-cell">{formatDate(d.updatedAt)}</td>
+                  <td className="whitespace-nowrap px-3 py-2 text-right sm:px-4">
                     <button
-                      className="btn-ghost text-red-600"
-                      onClick={() => {
+                      className="btn-ghost px-1.5 text-red-600 sm:px-2"
+                      onClick={(e) => {
+                        e.stopPropagation();
                         const n = counts.get(d.id) ?? 0;
                         if (confirm(`Delete “${d.title}” and its ${n} highlight${n === 1 ? "" : "s"}?`)) void deleteDocument(d.id);
                       }}

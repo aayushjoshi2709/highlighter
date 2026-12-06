@@ -51,8 +51,8 @@ export function Settings() {
   };
 
   return (
-    <div className="mx-auto max-w-2xl px-6 py-6">
-      <h1 className="mb-4 text-xl font-semibold">Settings</h1>
+    <div className="mx-auto max-w-2xl px-4 py-5 sm:px-6 sm:py-6">
+      <h1 className="mb-4 text-lg font-semibold sm:text-xl">Settings</h1>
       {message && (
         <p role="status" className={`mb-4 rounded-md px-3 py-2 text-sm ${message.tone === "ok" ? "bg-emerald-50 text-emerald-800" : "bg-red-50 text-red-800"}`}>
           {message.text}

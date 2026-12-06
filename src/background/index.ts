@@ -7,7 +7,6 @@ import { createHighlight, deleteHighlights, highlightsForDocument, updateHighlig
 import { isPdfUrl, viewerUrl } from "../shared/util";
 
 const ALARM_PERIODIC = "sync-periodic";
-const ALARM_SOON = "sync-soon";
 const MENU_HIGHLIGHT = "highlight-selection";
 const MENU_OPEN_PDF = "open-pdf";
 
@@ -30,17 +29,17 @@ chrome.runtime.onStartup.addListener(() => {
 });
 
 chrome.alarms.onAlarm.addListener((alarm) => {
-  if (alarm.name === ALARM_PERIODIC || alarm.name === ALARM_SOON) void syncNow();
+  if (alarm.name === ALARM_PERIODIC) void syncNow();
 });
 
-// A local change schedules a push shortly afterwards (batched by the alarm).
+// A local change is uploaded straight away; periodic sync (below) brings down changes from other devices.
 chrome.storage.onChanged.addListener((changes, area) => {
   if (area !== "local" || !changes[CHANGE_KEY]) return;
   const notice = changes[CHANGE_KEY].newValue as ChangeNotice | undefined;
   if (notice?.origin !== "local") return;
   void pendingCount().then((pending) => setStatus({ pending }));
   void getPrefs().then((p) => {
-    if (p.syncEnabled) void chrome.alarms.create(ALARM_SOON, { delayInMinutes: 0.5 });
+    if (p.syncEnabled) void syncNow();
   });
 });
 

@@ -13,8 +13,8 @@ export function Collections({ data }: { data: Data }) {
   const tagCount = (id: string) => data.highlights.filter((h) => h.tags.includes(id)).length;
 
   return (
-    <div className="mx-auto max-w-3xl px-6 py-6">
-      <h1 className="mb-4 text-xl font-semibold">Collections</h1>
+    <div className="mx-auto max-w-3xl px-4 py-5 sm:px-6 sm:py-6">
+      <h1 className="mb-4 text-lg font-semibold sm:text-xl">Collections</h1>
       <form
         className="mb-4 flex flex-wrap gap-2 rounded-lg border border-slate-200 bg-white p-3"
         onSubmit={(e) => {
@@ -25,7 +25,7 @@ export function Collections({ data }: { data: Data }) {
           setDescription("");
         }}
       >
-        <input className="input w-48" placeholder="Collection name" value={name} onChange={(e) => setName(e.target.value)} />
+        <input className="input w-full sm:w-48" placeholder="Collection name" value={name} onChange={(e) => setName(e.target.value)} />
         <input className="input min-w-0 flex-1" placeholder="Description (optional)" value={description} onChange={(e) => setDescription(e.target.value)} />
         <button className="btn-primary" disabled={!name.trim()}>Create</button>
       </form>
@@ -51,7 +51,7 @@ export function Collections({ data }: { data: Data }) {
           setTagName("");
         }}
       >
-        <input className="input w-48" placeholder="New tag" value={tagName} onChange={(e) => setTagName(e.target.value)} />
+        <input className="input w-full sm:w-48" placeholder="New tag" value={tagName} onChange={(e) => setTagName(e.target.value)} />
         <button className="btn" disabled={!tagName.trim()}>Add tag</button>
       </form>
       {data.tags.length === 0 && <p className="text-sm text-slate-500">No tags yet.</p>}
@@ -81,7 +81,7 @@ function CollectionRow({ c, count, onOpen }: { c: Collection; count: number; onO
             setEditing(false);
           }}
         >
-          <input className="input w-48" value={name} onChange={(e) => setName(e.target.value)} aria-label="Name" autoFocus />
+          <input className="input w-full sm:w-48" value={name} onChange={(e) => setName(e.target.value)} aria-label="Name" autoFocus />
           <input className="input min-w-0 flex-1" value={description} onChange={(e) => setDescription(e.target.value)} placeholder="Description" />
           <button className="btn-primary">Save</button>
           <button type="button" className="btn" onClick={() => setEditing(false)}>Cancel</button>
@@ -123,7 +123,7 @@ function TagRow({ t, count, onOpen }: { t: Tag; count: number; onOpen: () => voi
             setEditing(false);
           }}
         >
-          <input className="input w-48" value={name} onChange={(e) => setName(e.target.value)} autoFocus aria-label="Tag name" />
+          <input className="input w-full sm:w-48" value={name} onChange={(e) => setName(e.target.value)} autoFocus aria-label="Tag name" />
           <button className="btn">Save</button>
         </form>
       ) : (

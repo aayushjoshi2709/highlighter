@@ -12,7 +12,7 @@ import { SECTIONS, useDashboard, type Section } from "./store";
 
 const PAGE_SIZE = 100;
 
-export function HighlightList({ data, section }: { data: Data; section: Section }) {
+export function HighlightList({ data, section, documentId }: { data: Data; section: Section; documentId?: string }) {
   const { filters, setFilters, resetFilters, selected, toggleSelected, setSelected } = useDashboard();
   const [limit, setLimit] = useState(PAGE_SIZE);
   const [showFilters, setShowFilters] = useState(false);
@@ -30,9 +30,10 @@ export function HighlightList({ data, section }: { data: Data; section: Section 
     () => ({
       ...filters,
       sourceType: section === "web" ? "webpage" : section === "pdf" ? "pdf" : filters.sourceType,
+      documentId: documentId ?? filters.documentId,
       favoritesOnly: section === "favorites" ? true : filters.favoritesOnly,
     }),
-    [filters, section],
+    [filters, section, documentId],
   );
   const results = useMemo(() => filterHighlights(data.highlights, effective, names), [data.highlights, effective, names]);
   // The six presets, then every custom colour currently in use.
@@ -45,20 +46,22 @@ export function HighlightList({ data, section }: { data: Data; section: Section 
   const selectedIds = results.filter((h) => selected.has(h.id)).map((h) => h.id);
   const activeFilters =
     filters.colors.length + filters.tagIds.length +
-    [filters.sourceType, filters.domain, filters.documentId, filters.collectionId, filters.from, filters.to, filters.favoritesOnly].filter(Boolean).length;
+    [filters.sourceType, filters.domain, documentId ? null : filters.documentId, filters.collectionId, filters.from, filters.to, filters.favoritesOnly].filter(Boolean).length;
   const title = SECTIONS.find((s) => s.id === section)!.label;
 
   return (
-    <div className="mx-auto max-w-4xl px-6 py-6">
-      <div className="mb-4 flex items-center gap-3">
-        <h1 className="text-xl font-semibold">{title}</h1>
-        <span className="text-sm text-slate-400">{results.length} of {data.highlights.length}</span>
-      </div>
+    <div className="mx-auto max-w-4xl px-4 py-5 sm:px-6 sm:py-6">
+      {!documentId && (
+        <div className="mb-4 flex items-center gap-3">
+          <h1 className="text-xl font-semibold">{title}</h1>
+          <span className="text-sm text-slate-400">{results.length} of {data.highlights.length}</span>
+        </div>
+      )}
 
       <div className="mb-3 flex flex-wrap items-center gap-2">
         <input
           type="search"
-          className="input min-w-0 flex-1"
+          className="input min-w-0 w-full sm:flex-1 sm:w-auto"
           placeholder="Search text, notes, titles, URLs, tags, collections…"
           value={filters.query}
           onChange={(e) => {
@@ -104,8 +107,10 @@ export function HighlightList({ data, section }: { data: Data; section: Section 
           )}
           <Select label="Domain" value={filters.domain ?? ""} onChange={(v) => setFilters({ domain: v || null })}
             options={[["", "Any"], ...domains.map((d) => [d, d] as [string, string])]} />
-          <Select label="Document" value={filters.documentId ?? ""} onChange={(v) => setFilters({ documentId: v || null })}
-            options={[["", "Any"], ...data.documents.map((d) => [d.id, d.title] as [string, string])]} />
+          {!documentId && (
+            <Select label="Document" value={filters.documentId ?? ""} onChange={(v) => setFilters({ documentId: v || null })}
+              options={[["", "Any"], ...data.documents.map((d) => [d.id, d.title] as [string, string])]} />
+          )}
           <Select label="Collection" value={filters.collectionId ?? ""} onChange={(v) => setFilters({ collectionId: v || null })}
             options={[["", "Any"], ...data.collections.map((c) => [c.id, c.name] as [string, string])]} />
           <label className="block">

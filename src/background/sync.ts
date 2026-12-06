@@ -81,9 +81,21 @@ async function applyRemote(raw: unknown): Promise<string[]> {
 }
 
 let running: Promise<void> | null = null;
+/** A change arrived while a run was in progress; run once more when it finishes. */
+let again = false;
 
 export function syncNow(): Promise<void> {
-  running ??= runSync().finally(() => (running = null));
+  if (running) {
+    again = true;
+    return running;
+  }
+  running = runSync().finally(async () => {
+    running = null;
+    if (again) {
+      again = false;
+      await syncNow();
+    }
+  });
   return running;
 }
 

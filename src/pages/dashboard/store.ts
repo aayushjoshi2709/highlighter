@@ -1,7 +1,7 @@
 import { create } from "zustand";
 import { EMPTY_FILTERS, type Filters } from "./search";
 
-export type Section = "all" | "web" | "pdf" | "favorites" | "collections" | "documents" | "settings";
+export type Section = "all" | "web" | "pdf" | "favorites" | "collections" | "documents" | "settings" | "document";
 export const SECTIONS: { id: Section; label: string }[] = [
   { id: "all", label: "All Highlights" },
   { id: "web", label: "Web Highlights" },

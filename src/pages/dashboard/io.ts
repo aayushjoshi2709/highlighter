@@ -1,7 +1,7 @@
 import { bundleToMarkdown, exportBundle, mergeBundle } from "../../shared/merge";
 import { db } from "../../shared/db";
 import { getDeviceId, notifyChange } from "../../shared/repo";
-import { DataBundleSchema, ENTITY_TYPES } from "../../shared/types";
+import { DataBundleSchema, ENTITY_TYPES, type Highlight } from "../../shared/types";
 import { newId } from "../../shared/util";
 
 function download(name: string, content: string, type: string) {
@@ -17,6 +17,13 @@ const stamp = () => new Date().toISOString().slice(0, 10);
 
 export async function exportJson(ids?: string[]) {
   download(`highlights-${stamp()}.json`, JSON.stringify(await exportBundle(ids), null, 2), "application/json");
+}
+
+/** Plain text of one document's highlights only: no title, URL, notes or tags. */
+export function exportDocumentText(title: string, highlights: Highlight[]) {
+  const ordered = [...highlights].sort((a, b) => (a.anchor.pageNumber ?? 0) - (b.anchor.pageNumber ?? 0) || a.createdAt - b.createdAt);
+  const safeTitle = (title || "document").replace(/[\\/:*?"<>|]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 80) || "document";
+  download(`${safeTitle} - highlights.txt`, ordered.map((h) => h.anchor.exact.trim()).join("\n\n") + "\n", "text/plain");
 }
 
 export async function exportMarkdown(ids?: string[]) {
